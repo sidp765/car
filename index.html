@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car Info Hub</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #222;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .car-list {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 20px;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .car-card {
+      background: white;
+      border-radius: 8px;
+      width: 300px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .car-card:hover {
+      transform: scale(1.02);
+    }
+
+    .car-card img {
+      width: 100%;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+
+    .car-card .info {
+      padding: 15px;
+    }
+
+    .car-details {
+      display: none;
+      padding: 20px;
+      background: #fff;
+      margin: 0 20px 20px 20px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .car-details h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Car Info Hub</h1>
+    <p>Click a car to see details</p>
+  </header>
+
+  <section class="car-list">
+
+    <!-- Car 1 -->
+    <div class="car-card" onclick="showDetails(1)">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/2021_Tesla_Model_S_Plaid_Front.jpg" alt="Tesla Model S">
+      <div class="info">
+        <h3>Tesla Model S</h3>
+        <p>Electric Sedan</p>
+      </div>
+    </div>
+
+    <!-- Car 2 -->
+    <div class="car-card" onclick="showDetails(2)">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/2020_Toyota_Supra_3.0_front_4.1.20.jpg" alt="Toyota Supra">
+      <div class="info">
+        <h3>Toyota Supra</h3>
+        <p>Sports Coupe</p>
+      </div>
+    </div>
+
+    <!-- Add more cars here -->
+
+  </section>
+
+  <!-- Car Details -->
+  <div id="details-1" class="car-details">
+    <h3>Tesla Model S</h3>
+    <p><strong>Manufacturer:</strong> Tesla, Inc.</p>
+    <p><strong>Type:</strong> Electric Sedan</p>
+    <p><strong>Range:</strong> ~396 miles</p>
+    <p><strong>Top Speed:</strong> 200 mph</p>
+    <p><strong>0–60 mph:</strong> 1.99 seconds</p>
+  </div>
+
+  <div id="details-2" class="car-details">
+    <h3>Toyota GR Supra</h3>
+    <p><strong>Manufacturer:</strong> Toyota (with BMW collaboration)</p>
+    <p><strong>Type:</strong> Sports Coupe</p>
+    <p><strong>Engine:</strong> 3.0L turbocharged I6</p>
+    <p><strong>Horsepower:</strong> 382 hp</p>
+    <p><strong>0–60 mph:</strong> 3.9 seconds</p>
+  </div>
+
+  <script>
+    function showDetails(id) {
+      // Hide all details first
+      const detailSections = document.querySelectorAll('.car-details');
+      detailSections.forEach(section => section.style.display = 'none');
+
+      // Show selected car details
+      const selected = document.getElementById('details-' + id);
+      if (selected) {
+        selected.style.display = 'block';
+        selected.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  </script>
+
+</body>
+</html>
